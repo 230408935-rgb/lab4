@@ -19,4 +19,28 @@ function createTaskElement(task) {
     item.classList.add("completed");
   }
 
-  
+   const title = document.createElement("span");
+  title.textContent = task.title;
+
+  const toggleBtn = createButton("Toggle", () => {
+    manager.toggleTask(task.id);
+    renderTasks();
+  });
+
+  const deleteBtn = createButton("Delete", () => {
+    manager.removeTask(task.id);
+    renderTasks();
+  });
+
+  item.appendChild(title);
+  item.appendChild(toggleBtn);
+  item.appendChild(deleteBtn);
+  return item;
+}
+
+function renderTasks() {
+  taskList.textContent = "";
+  manager.tasks.forEach((task) => {
+    taskList.appendChild(createTaskElement(task));
+  });
+}
